@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VULTURE</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="vulture-wrap" class="hidden">
+  <div id="vulture-device">
+
+    <!-- Top bar -->
+    <div class="device-topbar">
+      <span class="device-brand">🦅 VULTURE</span>
+      <span class="device-fw">fw 1.0.6</span>
+      <button class="close-btn" id="btn-x">✕</button>
+    </div>
+
+    <!-- LCD screen -->
+    <div class="device-screen">
+      <div class="screen-header">
+        <span id="screen-title">— SELECT TOOL —</span>
+        <span id="screen-status" class="status-ok">READY</span>
+      </div>
+      <div id="screen-body" class="screen-body"></div>
+      <div id="screen-desc" class="screen-desc"></div>
+    </div>
+
+    <!-- D-pad / action buttons -->
+    <div class="device-controls">
+      <div class="dpad">
+        <button class="dpad-btn up"     id="btn-up">▲</button>
+        <button class="dpad-btn left"   id="btn-left">◀</button>
+        <button class="dpad-btn center" id="btn-ok">OK</button>
+        <button class="dpad-btn right"  id="btn-right">▶</button>
+        <button class="dpad-btn down"   id="btn-down">▼</button>
+      </div>
+      <div class="action-btns">
+        <button class="act-btn back" id="btn-back">BACK</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

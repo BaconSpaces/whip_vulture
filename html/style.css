@@ -1,0 +1,185 @@
+/* style.css — VULTURE device NUI */
+
+:root {
+  --bg:       #0a0d12;
+  --device:   #1a1f2e;
+  --screen:   #0d1a0d;
+  --lcd-text: #55ff55;
+  --lcd-dim:  #2a7a2a;
+  --accent:   #ff8c00;
+  --btn-bg:   #252c3f;
+  --btn-h:    #3a4463;
+  --border:   #2e3650;
+  --font:     'Courier New', Courier, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: var(--font);
+  pointer-events: none;
+}
+
+#vulture-wrap {
+  pointer-events: all;
+  transition: opacity 0.15s;
+}
+#vulture-wrap.hidden { opacity: 0; pointer-events: none; }
+
+/* ── Device shell ───────────────────────────────────────────────────── */
+#vulture-device {
+  width: 340px;
+  background: var(--device);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 0 40px rgba(0,255,80,0.08), 0 8px 32px rgba(0,0,0,0.6);
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────── */
+.device-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.device-brand {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.device-fw {
+  color: var(--lcd-dim);
+  font-size: 10px;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.1s;
+}
+.close-btn:hover { color: #fff; }
+
+/* ── LCD screen ─────────────────────────────────────────────────────── */
+.device-screen {
+  background: var(--screen);
+  border: 2px solid #1a3d1a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 160px;
+  margin-bottom: 14px;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+}
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #1a3d1a;
+  padding-bottom: 6px;
+}
+#screen-title { color: var(--lcd-dim); letter-spacing: 1px; }
+.status-ok  { color: var(--lcd-text); }
+.status-busy{ color: #ffaa00; }
+.status-err { color: #ff4444; }
+
+/* ── Tool list inside the screen ────────────────────────────────────── */
+.screen-body { display: flex; flex-direction: column; gap: 4px; }
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--lcd-dim);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition: background 0.1s, color 0.1s;
+}
+.tool-row:hover, .tool-row.selected {
+  background: #0f330f;
+  color: var(--lcd-text);
+}
+.tool-row.selected::before {
+  content: '▶';
+  font-size: 10px;
+  color: var(--lcd-text);
+}
+.tool-row:not(.selected)::before {
+  content: ' ';
+  display: inline-block;
+  width: 10px;
+}
+.tool-icon { font-size: 14px; }
+.tool-name { flex: 1; }
+.tool-cd   { font-size: 10px; color: #2a7a2a; }
+
+/* ── Controls ───────────────────────────────────────────────────────── */
+.device-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows:    repeat(3, 36px);
+  gap: 3px;
+}
+.dpad-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  color: #aaa;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: background 0.1s, color 0.1s;
+}
+.dpad-btn:hover      { background: var(--btn-h); color: #fff; }
+.dpad-btn.up         { grid-column: 2; grid-row: 1; }
+.dpad-btn.left       { grid-column: 1; grid-row: 2; }
+.dpad-btn.center     { grid-column: 2; grid-row: 2; background: #1e3a1e; color: var(--lcd-text); font-weight: bold; }
+.dpad-btn.center:hover{ background: #2a5a2a; }
+.dpad-btn.right      { grid-column: 3; grid-row: 2; }
+.dpad-btn.down       { grid-column: 2; grid-row: 3; }
+
+.action-btns { display: flex; flex-direction: column; gap: 6px; }
+.act-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  color: #aaa;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: background 0.1s, color 0.1s;
+}
+.act-btn:hover { background: var(--btn-h); color: #fff; }
+.act-btn.back  { color: #ff6666; }
+.act-btn.back:hover { background: #3a1a1a; color: #ff4444; }
+
+/* ── Tool description line (added in 1.0.1) ─────────────────────────── */
+.screen-desc {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #1a3d1a;
+  font-size: 10px;
+  color: var(--lcd-dim);
+  min-height: 16px;
+}
